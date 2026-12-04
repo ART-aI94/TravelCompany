@@ -1,0 +1,75 @@
+<Window x:Class="TravelCompany.AddTouristWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление туриста"
+        Width="520"
+        Height="650"
+        MinWidth="480"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F4F7F8"
+        FontFamily="Segoe UI">
+
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="Новый турист"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Foreground="#203943"/>
+            <TextBlock Text="Заполните данные участника туристической группы"
+                       Foreground="#657780"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Фамилия"/>
+                <TextBox x:Name="TBoxLastName"/>
+
+                <TextBlock Text="Имя"/>
+                <TextBox x:Name="TBoxFirstName"/>
+
+                <TextBlock Text="Отчество (необязательно)"/>
+                <TextBox x:Name="TBoxMiddleName"/>
+
+                <TextBlock Text="Паспортные данные"/>
+                <TextBox x:Name="TBoxPassport"/>
+
+                <TextBlock Text="Пол"/>
+                <ComboBox x:Name="ComboGender" SelectedIndex="0">
+                    <ComboBoxItem Content="Мужской" Tag="М"/>
+                    <ComboBoxItem Content="Женский" Tag="Ж"/>
+                </ComboBox>
+
+                <TextBlock Text="Дата рождения" Margin="0,5,0,0"/>
+                <DatePicker x:Name="DateBirth"
+                            Height="36"
+                            Margin="3,5,3,10"
+                            SelectedDateFormat="Short"/>
+
+                <TextBlock Text="Телефон"/>
+                <TextBox x:Name="TBoxPhone"/>
+
+                <TextBlock Text="Электронная почта (необязательно)"/>
+                <TextBox x:Name="TBoxEmail"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+            <Button Content="Отмена"
+                    Background="#89999F"
+                    Click="CancelButton_Click"/>
+            <Button Content="Добавить туриста"
+                    Click="SaveButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

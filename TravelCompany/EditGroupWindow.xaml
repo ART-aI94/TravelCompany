@@ -1,0 +1,70 @@
+﻿<Window x:Class="TravelCompany.EditGroupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование туристической группы"
+        Width="620" Height="490" MinWidth="560" MinHeight="450"
+        WindowStartupLocation="CenterOwner" Background="#F4F7F8"
+        FontFamily="Segoe UI">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="Редактирование группы" FontSize="22"
+                       FontWeight="Bold" Foreground="#203943"/>
+            <TextBlock x:Name="TourInfoText" Margin="0,5,0,0" Foreground="#657780"/>
+        </StackPanel>
+        <Border Grid.Row="1" Background="White" BorderBrush="#D5E0E5"
+                BorderThickness="1" Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Margin="4">
+                    <TextBlock Text="Название группы"/>
+                    <TextBox x:Name="TBoxGroupName"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="4">
+                    <TextBlock Text="Дата отправления"/>
+                    <DatePicker x:Name="DateDeparture" Height="34"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="4">
+                    <TextBlock Text="Дата возвращения"/>
+                    <DatePicker x:Name="DateArrival" Height="34"/>
+                </StackPanel>
+                <StackPanel Grid.Row="2" Grid.Column="0" Margin="4">
+                    <TextBlock Text="Количество мест"/>
+                    <TextBox x:Name="TBoxCapacity"/>
+                </StackPanel>
+                <StackPanel Grid.Row="2" Grid.Column="1" Margin="4">
+                    <TextBlock Text="Статус группы"/>
+                    <ComboBox x:Name="ComboStatus" Height="34">
+                        <ComboBoxItem Content="Набор"/>
+                        <ComboBoxItem Content="Формируется"/>
+                        <ComboBoxItem Content="Подтверждена"/>
+                        <ComboBoxItem Content="Завершена"/>
+                        <ComboBoxItem Content="Отменена"/>
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <TextBlock x:Name="MembersInfoText" Grid.Row="2" Margin="5,12"
+                   Foreground="#657780" VerticalAlignment="Top"/>
+        <StackPanel Grid.Row="3" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Отмена" Click="CancelButton_Click"
+                    Background="#89999F"/>
+            <Button Content="Сохранить" Click="SaveButton_Click"
+                    Background="#255E70"/>
+        </StackPanel>
+    </Grid>
+</Window>

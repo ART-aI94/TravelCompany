@@ -1,0 +1,95 @@
+﻿<Page x:Class="TravelCompany.GroupsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Туристические группы"
+      Background="#F4F7F8"
+      FontFamily="Segoe UI">
+
+    <Grid Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="65"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="#D5E0E5"
+                BorderThickness="1" Padding="12" Margin="15,15,15,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="4">
+                    <TextBlock Text="Поиск группы или тура"/>
+                    <TextBox x:Name="TBoxSearch" TextChanged="TBoxSearch_TextChanged"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="8,4">
+                    <TextBlock Text="Статус группы"/>
+                    <ComboBox x:Name="ComboStatus" Height="30" SelectionChanged="ComboStatus_SelectionChanged">
+                        <ComboBoxItem Content="Все статусы" IsSelected="True"/>
+                        <ComboBoxItem Content="Набор"/>
+                        <ComboBoxItem Content="Формируется"/>
+                        <ComboBoxItem Content="Подтверждена"/>
+                        <ComboBoxItem Content="Завершена"/>
+                        <ComboBoxItem Content="Отменена"/>
+                    </ComboBox>
+                </StackPanel>
+                <Button Grid.Column="2" Content="Обновить" Click="RefreshButton_Click"
+                        HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                        Margin="8,4" Padding="18,7"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="White" BorderBrush="#D5E0E5"
+                BorderThickness="1" Margin="15,0,15,10" Padding="8">
+            <DataGrid x:Name="GroupsGrid" AutoGenerateColumns="False"
+                      IsReadOnly="True" CanUserAddRows="False"
+                      HeadersVisibility="Column" RowHeight="42"
+                      BorderThickness="0" Background="White"
+                      SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Название группы" Binding="{Binding GroupName}" Width="1.5*"/>
+                    <DataGridTextColumn Header="Тур" Binding="{Binding TourName}" Width="1.5*"/>
+                    <DataGridTextColumn Header="Страна" Binding="{Binding Country}" Width="*"/>
+                    <DataGridTextColumn Header="Отправление" Binding="{Binding DepartureDate, StringFormat={}{0:dd.MM.yyyy}}" Width="*"/>
+                    <DataGridTextColumn Header="Возвращение" Binding="{Binding ArrivalDate, StringFormat={}{0:dd.MM.yyyy}}" Width="*"/>
+                    <DataGridTextColumn Header="Участники" Binding="{Binding TouristsCount}" Width="85"/>
+                    <DataGridTextColumn Header="Мест всего" Binding="{Binding PlannedTouristsCount}" Width="85"/>
+                    <DataGridTextColumn Header="Свободно" Binding="{Binding FreePlaces}" Width="85"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding GroupStatus}" Width="*"/>
+                    <DataGridTemplateColumn Header="Действия" Width="205">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="Участники" Tag="{Binding}"
+                                            Click="MembersButton_Click" Padding="8,5"
+                                            Margin="2" Background="#3B8B68" Foreground="White"/>
+                                    <Button Content="Изменить" Tag="{Binding}"
+                                            Click="EditGroupButton_Click" Padding="8,5"
+                                            Margin="2" Background="#255E70" Foreground="White"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Border Grid.Row="2" Background="{StaticResource AccentBrush}" Padding="15,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="TBCount" Text="Найдено групп: 0"
+                           FontWeight="SemiBold" Foreground="White"
+                           VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Content="Назад к турам"
+                        Click="BackToToursButton_Click"
+                        Background="White" Foreground="Black"
+                        FontWeight="SemiBold" Padding="14,7"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

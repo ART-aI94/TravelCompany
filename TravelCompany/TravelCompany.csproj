@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{003BB5DE-C259-417E-B3E7-E2A87185B035}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>TravelCompany</RootNamespace>
+    <AssemblyName>TravelCompany</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="AnalyticsPage.xaml.cs">
+      <DependentUpon>AnalyticsPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AnalyticsRepository.cs" />
+    <Compile Include="AddEditTourPage.xaml.cs">
+      <DependentUpon>AddEditTourPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Cities.cs">
+      <DependentUpon>TravelCompanyModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AddTouristWindow.xaml.cs">
+      <DependentUpon>AddTouristWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="GroupRegistrationWindow.xaml.cs">
+      <DependentUpon>GroupRegistrationWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="GroupsPage.xaml.cs">
+      <DependentUpon>GroupsPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="EditGroupWindow.xaml.cs">
+      <DependentUpon>EditGroupWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="GroupTouristsWindow.xaml.cs">
+      <DependentUpon>GroupTouristsWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="GroupRepository.cs" />
+    <Compile Include="GroupMembers.cs">
+      <DependentUpon>TravelCompanyModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Hotels.cs">
+      <DependentUpon>TravelCompanyModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Manager.cs" />
+    <Compile Include="Sales.cs">
+      <DependentUpon>TravelCompanyModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sysdiagrams.cs">
+      <DependentUpon>TravelCompanyModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tour.cs" />
+    <Compile Include="TourGroups.cs">
+      <DependentUpon>TravelCompanyModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tourists.cs">
+      <DependentUpon>TravelCompanyModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TourRepository.cs" />
+    <Compile Include="TourRoute.cs">
+      <DependentUpon>TravelCompanyModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tours.cs">
+      <DependentUpon>TravelCompanyModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ToursPage.xaml.cs">
+      <DependentUpon>ToursPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TravelCompanyModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TravelCompanyModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TravelCompanyModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TravelCompanyModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TravelCompanyModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TravelCompanyModel.edmx</DependentUpon>
+    </Compile>
+    <Page Include="AddTouristWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="GroupRegistrationWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="GroupsPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="EditGroupWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="GroupTouristsWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AnalyticsPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AddEditTourPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="ToursPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <EntityDeploy Include="TravelCompanyModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>TravelCompanyModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="TravelCompanyModel.edmx.diagram">
+      <DependentUpon>TravelCompanyModel.edmx</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="res\icon.png" />
+    <Resource Include="res\abudhabi.jpg" />
+    <Resource Include="res\almaty.jpg" />
+    <Resource Include="res\antalya.jpg" />
+    <Resource Include="res\armenia.jpg" />
+    <Resource Include="res\baku.jpg" />
+    <Resource Include="res\bali.jpg" />
+    <Resource Include="res\baltic.jpg" />
+    <Resource Include="res\barcelona.jpg" />
+    <Resource Include="res\dubai.jpg" />
+    <Resource Include="res\istanbul.jpg" />
+    <Resource Include="res\japan.jpg" />
+    <Resource Include="res\kazan.jpg" />
+    <Resource Include="res\melbourne.jpg" />
+    <Resource Include="res\minsk.jpg" />
+    <Resource Include="res\newyork.jpg" />
+    <Resource Include="res\nice.jpg" />
+    <Resource Include="res\paris.jpg" />
+    <Resource Include="res\peter.jpg" />
+    <Resource Include="res\prague.jpg" />
+    <Resource Include="res\ring.jpg" />
+    <Resource Include="res\rio.jpg" />
+    <Resource Include="res\rome.jpg" />
+    <Resource Include="res\seoul.jpg" />
+    <Resource Include="res\sochi.jpg" />
+    <Resource Include="res\sydney.jpg" />
+    <Resource Include="res\tbilisi.jpg" />
+    <Resource Include="res\thailand.jpg" />
+    <Resource Include="res\toronto.jpg" />
+    <Resource Include="res\venice.jpg" />
+    <Resource Include="res\vietnam.jpg" />
+    <Resource Include="res\S.jpg" />
+    <Content Include="TravelCompanyModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>TravelCompanyModel.Context.cs</LastGenOutput>
+      <DependentUpon>TravelCompanyModel.edmx</DependentUpon>
+    </Content>
+    <Content Include="TravelCompanyModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>TravelCompanyModel.edmx</DependentUpon>
+      <LastGenOutput>TravelCompanyModel.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
