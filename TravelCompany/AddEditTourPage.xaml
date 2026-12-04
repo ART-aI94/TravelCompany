@@ -39,8 +39,6 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- Заголовок -->
-
                     <TextBlock x:Name="TitleText"
                                Grid.Row="0"
                                Grid.ColumnSpan="2"
